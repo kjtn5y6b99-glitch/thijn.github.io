@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Thijn Hubert | CE Niveau 1</title>
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --navy:   #1a2e4a;
+    --blue:   #2c5282;
+    --teal:   #2b8a7c;
+    --sand:   #f5f0e8;
+    --white:  #ffffff;
+    --text:   #2d3748;
+    --muted:  #718096;
+    --border: #dde3ee;
+    --accent: #e8a838;
+ 
+    --blok1: #3a7bd5;
+    --blok2: #2b8a7c;
+    --blok3: #8e44ad;
+    --blok4: #e67e22;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    line-height: 1.7;
+  }
+ 
+  /* ── Navigation ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  nav .logo { color: var(--white); font-weight: 700; font-size: 1rem; padding: 1rem 0; }
+  nav ul { list-style: none; display: flex; gap: .25rem; flex-wrap: wrap; }
+  nav a {
+    color: rgba(255,255,255,.8); text-decoration: none;
+    font-size: .8rem; padding: .7rem .7rem; display: block;
+    border-radius: 4px; transition: background .2s, color .2s;
+  }
+  nav a:hover { background: rgba(255,255,255,.12); color: var(--white); }
+  nav a.active { background: var(--teal); color: var(--white); }
+ 
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 1rem 0; }
+  .hamburger span { width: 22px; height: 2px; background: white; border-radius: 2px; transition: .3s; }
+  @media (max-width: 680px) {
+    .hamburger { display: flex; }
+    nav ul { display: none; flex-direction: column; gap: 0; position: absolute; top: 52px; left: 0; right: 0; background: var(--navy); padding: .5rem 1rem 1rem; }
+    nav ul.open { display: flex; }
+  }
+ 
+  /* ── Page sections ── */
+  .section { display: none; }
+  .section.active { display: block; }
+ 
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--teal) 100%);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .3rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; margin-bottom: .5rem; }
+  .hero p { font-size: 1.05rem; opacity: .85; max-width: 520px; margin: 0 auto 2rem; }
+  .hero-meta { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; opacity: .8; font-size: .88rem; }
+  .hero-meta span::before { content: '▸ '; }
+ 
+  /* ── Container ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem; }
+ 
+  /* ── Section headers ── */
+  .section-header { margin-bottom: 2.5rem; }
+  .section-header .eyebrow {
+    font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); font-weight: 700; margin-bottom: .4rem;
+  }
+  .section-header h2 { font-size: 1.9rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+  .section-header p { color: var(--muted); margin-top: .5rem; max-width: 560px; }
+ 
+  /* ── Cards ── */
+  .card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  }
+  .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--navy); }
+  .card p, .card li { font-size: .93rem; color: var(--text); }
+ 
+  /* ── Blok tabs ── */
+  .blok-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .blok-tab {
+    padding: .45rem 1.1rem; border-radius: 20px;
+    border: 2px solid transparent; cursor: pointer;
+    font-size: .82rem; font-weight: 600;
+    transition: all .2s;
+    background: white;
+  }
+  .blok-tab[data-blok="1"] { border-color: var(--blok1); color: var(--blok1); }
+  .blok-tab[data-blok="2"] { border-color: var(--blok2); color: var(--blok2); }
+  .blok-tab[data-blok="3"] { border-color: var(--blok3); color: var(--blok3); }
+  .blok-tab[data-blok="4"] { border-color: var(--blok4); color: var(--blok4); }
+  .blok-tab.active[data-blok="1"] { background: var(--blok1); color: white; }
+  .blok-tab.active[data-blok="2"] { background: var(--blok2); color: white; }
+  .blok-tab.active[data-blok="3"] { background: var(--blok3); color: white; }
+  .blok-tab.active[data-blok="4"] { background: var(--blok4); color: white; }
+ 
+  .blok-content { display: none; }
+  .blok-content.active { display: block; }
+ 
+  .blok-label {
+    display: inline-block;
+    border-radius: 4px; font-size: .72rem; font-weight: 700;
+    padding: .2rem .6rem; margin-bottom: 1rem; color: white;
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .blok-label.b1 { background: var(--blok1); }
+  .blok-label.b2 { background: var(--blok2); }
+  .blok-label.b3 { background: var(--blok3); }
+  .blok-label.b4 { background: var(--blok4); }
+ 
+  /* ── Skill grid ── */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .skill-card {
+    background: white; border-radius: 10px;
+    padding: 1.2rem 1.3rem;
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+  }
+  .skill-card.strong::before { background: var(--teal); }
+  .skill-card.medium::before { background: var(--accent); }
+  .skill-card.grow::before { background: #e74c3c; }
+ 
+  .skill-name { font-weight: 700; font-size: .9rem; margin-bottom: .25rem; color: var(--navy); }
+  .skill-score {
+    font-size: .75rem; font-weight: 700; color: var(--muted); margin-bottom: .5rem;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .score-bar { flex: 1; height: 5px; background: #edf2f7; border-radius: 3px; overflow: hidden; }
+  .score-fill { height: 100%; border-radius: 3px; }
+  .strong .score-fill { background: var(--teal); }
+  .medium .score-fill { background: var(--accent); }
+  .grow .score-fill { background: #e74c3c; }
+  .skill-desc { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+ 
+  .skill-tag {
+    display: inline-block; font-size: .68rem; font-weight: 600;
+    border-radius: 10px; padding: .1rem .5rem; margin-top: .4rem;
+  }
+  .strong .skill-tag { background: #e6f9f5; color: var(--teal); }
+  .medium .skill-tag { background: #fef3cd; color: #9a6000; }
+  .grow .skill-tag { background: #fde8e8; color: #c0392b; }
+ 
+  /* ── Spider / spinnenweb visual ── */
+  .spider-wrap { display: flex; justify-content: center; margin: 1.5rem 0; }
+  svg.spider { max-width: 420px; width: 100%; }
+ 
+  /* ── Timeline ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: .55rem; top: 6px; bottom: 6px;
+    width: 2px; background: var(--border);
+  }
+  .tl-item { position: relative; margin-bottom: 1.8rem; }
+  .tl-dot {
+    position: absolute; left: -1.85rem; top: .25rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 3px solid white; box-shadow: 0 0 0 2px var(--teal);
+    background: var(--teal);
+  }
+  .tl-dot.b1 { box-shadow: 0 0 0 2px var(--blok1); background: var(--blok1); }
+  .tl-dot.b2 { box-shadow: 0 0 0 2px var(--blok2); background: var(--blok2); }
+  .tl-dot.b3 { box-shadow: 0 0 0 2px var(--blok3); background: var(--blok3); }
+  .tl-dot.b4 { box-shadow: 0 0 0 2px var(--blok4); background: var(--blok4); }
+  .tl-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: .15rem; }
+  .tl-title { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: .3rem; }
+  .tl-text { font-size: .9rem; color: var(--text); }
+ 
+  /* ── SMART goals ── */
+  .smart-card {
+    background: white; border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow: hidden; margin-bottom: 1rem;
+  }
+  .smart-head {
+    background: var(--navy); color: white;
+    padding: .8rem 1.4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .smart-head h3 { font-size: .9rem; font-weight: 700; }
+  .smart-head .badge {
+    background: rgba(255,255,255,.18); border-radius: 12px;
+    font-size: .7rem; padding: .15rem .55rem;
+  }
+  .smart-body { padding: 1.2rem 1.4rem; font-size: .88rem; }
+  .smart-body p { margin-bottom: .4rem; }
+  .smart-body strong { color: var(--navy); }
+ 
+  /* ── Highlight box ── */
+  .highlight {
+    background: linear-gradient(135deg, #e8f4fd, #edf9f6);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.4rem;
+    margin: 1.5rem 0;
+    font-size: .93rem;
+  }
+ 
+  /* ── Challenge pills ── */
+  .pill-grid { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+  .pill {
+    background: white; border: 1px solid var(--border); border-radius: 20px;
+    padding: .3rem .9rem; font-size: .82rem; font-weight: 500;
+  }
+  .pill.fav { background: var(--teal); color: white; border-color: var(--teal); }
+ 
+  /* ── Reflection quote ── */
+  .quote {
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.4rem;
+    margin: 1.2rem 0;
+    background: white;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--muted);
+    font-size: .93rem;
+  }
+ 
+  /* ── Table ── */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: .85rem; background: white; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .compare-table th { background: var(--navy); color: white; padding: .7rem 1rem; text-align: left; font-size: .78rem; }
+  .compare-table td { padding: .65rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #f9fafb; }
+ 
+  /* ── Footer ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,.6);
+    text-align: center; padding: 2rem; font-size: .8rem;
+    margin-top: 4rem;
+  }
+  footer strong { color: white; }
+ 
+  /* ── Utility ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+  ul.check { list-style: none; }
+  ul.check li { padding: .2rem 0; padding-left: 1.4rem; position: relative; font-size: .9rem; }
+  ul.check li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .mt { margin-top: 1.5rem; }
+  .section-divider { border: none; border-top: 2px solid var(--border); margin: 2rem 0; }
+</style>
+</head>
+<body>
+ 
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <span class="logo">Thijn Hubert · Portfolio CE</span>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+  <ul id="nav-menu">
+    <li><a href="#" onclick="show('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="show('ontwikkeling')" id="nav-ontwikkeling">Ontwikkeling</a></li>
+    <li><a href="#" onclick="show('skills')" id="nav-skills">CE Skills</a></li>
+    <li><a href="#" onclick="show('spinnenweb')" id="nav-spinnenweb">Spinnenweb</a></li>
+    <li><a href="#" onclick="show('challenges')" id="nav-challenges">Challenges</a></li>
+    <li><a href="#" onclick="show('leerdoelen')" id="nav-leerdoelen">Leerdoelen N2</a></li>
+    <li><a href="#" onclick="show('reflectie')" id="nav-reflectie">Reflectie</a></li>
+  </ul>
+</nav>
+ 
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-badge">Portfolio &amp; Reflectie · Niveau 1</div>
+    <h1>Thijn Hubert</h1>
+    <p>Eerste jaar Commerciële Economie op de Hogeschool van Amsterdam. Dit portfolio laat zien wat ik heb geleerd, hoe ik ben gegroeid en waar ik naartoe wil.</p>
+    <div class="hero-meta">
+      <span>CE Niveau 1 · 2025/2026</span>
+      <span>Klas CE1C1</span>
+      <span>HvA Amsterdam</span>
+    </div>
+  </div>
+ 
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Over dit portfolio</div>
+      <h2>Wie ben ik?</h2>
+    </div>
+ 
+    <div class="card">
+      <p>Mijn naam is <strong>Thijn Hubert</strong>. Ik studeer Commerciële Economie aan de Hogeschool van Amsterdam. Dit is mijn portfolio van mijn eerste jaar. Hierin laat ik zien hoe ik mezelf heb ontwikkeld door vier blokken heen, wat ik heb geleerd en wat ik nog wil verbeteren.</p>
+    </div>
+ 
+    <div class="highlight">
+      <strong>Dit jaar heb ik gewerkt in vier blokken:</strong> Business Development, Koers Bepalen, Realiseren en Waarde Creëren. Elk blok had zijn eigen opdrachten, skills en leermomenten.
+    </div>
+ 
+    <div class="two-col mt">
+      <div class="card">
+        <h3>📁 Wat staat er in dit portfolio?</h3>
+        <ul class="check" style="margin-top:.5rem">
+          <li>Mijn groei door het jaar</li>
+          <li>Reflecties per blok</li>
+          <li>CE skills analyse</li>
+          <li>Spinnenweb resultaten</li>
+          <li>Challenges &amp; leerdoelen</li>
+          <li>Persoonlijke reflectie</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🎯 Mijn Belbin rol</h3>
+        <p style="margin-top:.4rem">Mijn sterkste Belbin rol is de <strong>Bedrijfsman</strong>: ik hou van overzicht, planning en structuur. Ik zorg dat taken helder zijn en dat het team op koers blijft. Mijn tweede rol is de <strong>Plant</strong>: ik kom soms met creatieve ideeën die anderen niet meteen bedenken.</p>
+      </div>
+    </div>
+ 
+    <div class="card mt">
+      <h3>📚 De vier blokken van dit jaar</h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap:.8rem; margin-top:.8rem;">
+        <div style="border-radius:8px;padding:.9rem;background:linear-gradient(135deg,#ebf2ff,#dbeafe);border-left:4px solid var(--blok1)">
+          <div style="font-weight:700;color:var(--blok1);font-size:.82rem">BLOK 1</div>
+          <div style="font-weight:700;color:var(--navy);margin-top:.2rem">Business Development</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem">Businessmodel, pitch, koffiesalesgame</div>
+        </div>
+        <div style="border-radius:8px;padding:.9rem;background:linear-gradient(135deg,#e6f9f5,#d1faf3);border-left:4px solid var(--blok2)">
+          <div style="font-weight:700;color:var(--blok2);font-size:.82rem">BLOK 2</div>
+          <div style="font-weight:700;color:var(--navy);margin-top:.2rem">Koers Bepalen</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem">Marktonderzoek, strategie, theoretische verdieping</div>
+        </div>
+        <div style="border-radius:8px;padding:.9rem;background:linear-gradient(135deg,#f5eeff,#ede0ff);border-left:4px solid var(--blok3)">
+          <div style="font-weight:700;color:var(--blok3);font-size:.82rem">BLOK 3</div>
+          <div style="font-weight:700;color:var(--navy);margin-top:.2rem">Realiseren</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem">Event organiseren, promotie, aftermovie</div>
+        </div>
+        <div style="border-radius:8px;padding:.9rem;background:linear-gradient(135deg,#fff4e8,#ffe8c8);border-left:4px solid var(--blok4)">
+          <div style="font-weight:700;color:var(--blok4);font-size:.82rem">BLOK 4</div>
+          <div style="font-weight:700;color:var(--navy);margin-top:.2rem">Waarde Creëren</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem">Sales, adviesbrief, boardroom, GOFUN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ ONTWIKKELING ══════════════ -->
+<div id="ontwikkeling" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Mijn groei</div>
+      <h2>Ontwikkeling dit jaar</h2>
+      <p>Van begin tot eind — hoe ik ben veranderd per blok.</p>
+    </div>
+ 
+    <div class="blok-tabs">
+      <button class="blok-tab active" data-blok="1" onclick="showBlok('ontwikkeling', 1)">Blok 1 · Business Dev</button>
+      <button class="blok-tab" data-blok="2" onclick="showBlok('ontwikkeling', 2)">Blok 2 · Koers Bepalen</button>
+      <button class="blok-tab" data-blok="3" onclick="showBlok('ontwikkeling', 3)">Blok 3 · Realiseren</button>
+      <button class="blok-tab" data-blok="4" onclick="showBlok('ontwikkeling', 4)">Blok 4 · Waarde Creëren</button>
+    </div>
+ 
+    <!-- Blok 1 -->
+    <div class="blok-content active" id="ontwikkeling-blok1">
+      <div class="blok-label b1">Business Development</div>
+      <div class="card">
+        <h3>Wat heb ik gedaan in dit blok?</h3>
+        <p>In blok 1 ging het om Business Development. We werkten aan een businessmodel canvas, maakten een slidedeck en presenteerden dit in een pitch. Ik heb ook meegedaan aan de koffiesalesgame waarbij we echt als ondernemer moesten denken en beslissingen nemen.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>✅ Wat ging goed?</h3>
+          <ul class="check" style="margin-top:.4rem">
+            <li>Planning maken en structuur houden</li>
+            <li>Verantwoordelijkheid nemen in het team</li>
+            <li>Initiatief tonen bij de presentatie</li>
+            <li>Communicatie in de groep verbeterd</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📌 Wat was mijn leerpunt?</h3>
+          <ul class="check" style="margin-top:.4rem">
+            <li>Commercieel denken was nieuw voor mij</li>
+            <li>Leren dat klantbeleving even belangrijk is als product</li>
+            <li>Hulp vragen in plaats van alles zelf willen doen</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>Groei in dit blok:</strong> Ik ontdekte dat ondernemen niet alleen over het product gaat, maar ook over hoe je de klant je laat voelen. Dit vond ik een heel waardevol inzicht voor mijn studie.
+      </div>
+    </div>
+ 
+    <!-- Blok 2 -->
+    <div class="blok-content" id="ontwikkeling-blok2">
+      <div class="blok-label b2">Koers Bepalen</div>
+      <div class="card">
+        <h3>Wat heb ik gedaan in dit blok?</h3>
+        <p>In blok 2 leerde ik hoe je een koers bepaalt voor een bedrijf. We deden marktonderzoek, werkten aan strategische marketing en schreven een theoretische verdieping. Ik ontving feedback op mijn werk en leerde hoe ik dat kon verwerken. Het Triple Layered Canvas was een nieuw concept voor mij.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>✅ Wat ging goed?</h3>
+          <ul class="check" style="margin-top:.4rem">
+            <li>Betere planning dan in blok 1</li>
+            <li>APA-bronnen keurig bijhouden</li>
+            <li>Teksten in eigen woorden schrijven</li>
+            <li>Feedback ontvangen en verwerken</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📌 Wat kon beter?</h3>
+          <ul class="check" style="margin-top:.4rem">
+            <li>Professioneler document opmaken (voorblad, paginanummers)</li>
+            <li>Meer vakinhoudelijke bronnen gebruiken</li>
+            <li>Inhoud uitgebreider uitwerken</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>Groei in dit blok:</strong> Ik leerde kritischer naar mijn eigen werk kijken dankzij de feedback. Ook leerde ik dat een strategie meer is dan een plan — je moet ook rekening houden met de omgeving (DESTEP/macro-analyse).
+      </div>
+    </div>
+ 
+    <!-- Blok 3 -->
+    <div class="blok-content" id="ontwikkeling-blok3">
+      <div class="blok-label b3">Realiseren</div>
+      <div class="card">
+        <h3>Wat heb ik gedaan in dit blok?</h3>
+        <p>Blok 3 draaide om Realiseren: een echt event organiseren voor een opdrachtgever. We maakten een poster voor de pitch, een eventplan, een draaiboek en een Engelse uitnodiging. Daarna voerden we het event zelf uit en maakten we een aftermovie. Dit was een intensief maar heel leerzaam blok.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>✅ Wat ging goed?</h3>
+          <ul class="check" style="margin-top:.4rem">
+            <li>Samenwerking tijdens het event was sterk</li>
+            <li>Communicatie met opdrachtgever verliep soepel</li>
+            <li>Creatief problemen oplossen op het moment zelf</li>
+            <li>Alles afgemaakt ondanks hoge druk</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📌 Leerpunten</h3>
+          <ul class="check" style="margin-top:.4rem">
+            <li>Eerder beginnen om minder stress te hebben</li>
+            <li>Energie beter verdelen over het blok</li>
+            <li>Rustmomenten inplannen</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>Groei in dit blok:</strong> Dit was het meest praktische blok. Ik merkte dat mijn zelfsturing echt gegroeid is — ik wist wat ik moest doen zonder dat iemand mij steeds moest sturen. Ook mijn creativiteit groeide: niet alleen ideeën bedenken, maar ook snel oplossingen vinden als er iets misging.
+      </div>
+    </div>
+ 
+    <!-- Blok 4 -->
+    <div class="blok-content" id="ontwikkeling-blok4">
+      <div class="blok-label b4">Waarde Creëren</div>
+      <div class="card">
+        <h3>Wat heb ik gedaan in dit blok?</h3>
+        <p>In blok 4 stond Waarde Creëren centraal. We werkte voor de echte opdrachtgever GOFUN (Corendon). Ik deed onderzoek, schreef een adviesbrief, maakte een tekstplan en presenteerde in een boardroom. Er waren ook salestrainingen waarbij ik oefende met echte gesprekken.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>✅ Wat ging goed?</h3>
+          <ul class="check" style="margin-top:.4rem">
+            <li>Adviesbrief goed geschreven met duidelijke opbouw</li>
+            <li>Salesgesprekken geoefend en verbeterd</li>
+            <li>Zelfverzekerder in presentaties</li>
+            <li>Creatief advies gegeven (duurzaamheid, AI, transparantie)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📌 Leerpunten</h3>
+          <ul class="check" style="margin-top:.4rem">
+            <li>Nog meer vakinhoudelijke diepgang</li>
+            <li>Gesprekken beter afsluiten</li>
+            <li>Bezwaren van klanten beter opvangen</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>Groei in dit blok:</strong> Ik leerde dat sales niet gaat om iets verkopen, maar om luisteren naar wat de klant nodig heeft. Dit heeft mijn commercieel bewustzijn echt vergroot. Het boardroom gesprek met GOFUN was spannend maar ook een heel goed leermoment.
+      </div>
+    </div>
+ 
+    <hr class="section-divider">
+ 
+    <div class="section-header">
+      <div class="eyebrow">Overzicht</div>
+      <h2>Begin → Midden → Eind</h2>
+    </div>
+ 
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot b1"></div>
+        <div class="tl-label">Begin van het jaar · Blok 1</div>
+        <div class="tl-title">Nieuw en onzeker</div>
+        <div class="tl-text">Ik wist nog weinig van commercie en ondernemen. Plannen, presenteren en samenwerken waren al aanwezig, maar ik durfde nog niet altijd mijn mening te delen. Ik had moeite met uitstellen van taken.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot b2"></div>
+        <div class="tl-label">Halverwege · Blok 2</div>
+        <div class="tl-title">Meer structuur en inzicht</div>
+        <div class="tl-text">Ik begon te begrijpen hoe strategie en marktonderzoek werken. Mijn planning werd beter en ik verwerkte feedback serieuzer. Ik groeide in zelfsturing maar had soms nog hulp nodig bij het uitwerken van inhoud.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot b3"></div>
+        <div class="tl-label">Tweede helft · Blok 3</div>
+        <div class="tl-title">Vertrouwen in de praktijk</div>
+        <div class="tl-text">Het organiseren van een echt event gaf mij veel zelfvertrouwen. Ik kon zelfstandig werken, snel schakelen bij problemen en goed communiceren met opdrachtgever en team. Creatief denken werd een echt sterktepunt.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot b4"></div>
+        <div class="tl-label">Eind van het jaar · Blok 4</div>
+        <div class="tl-title">Commercieel en zelfverzekerd</div>
+        <div class="tl-text">Ik denk nu anders over commercie — ik snap het belang van klantwaarde, duurzaamheid en strategie. Mijn communicatie en presentatievaardigheden zijn sterk verbeterd. Ik ben klaar voor niveau 2.</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ CE SKILLS ══════════════ -->
+<div id="skills" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Competenties</div>
+      <h2>CE Skills reflectie</h2>
+      <p>De 12 CE skills van de HvA — wat ze betekenen en hoe ik erin ben gegroeid dit jaar.</p>
+    </div>
+ 
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;font-size:.8rem;align-items:center;">
+      <span style="display:flex;align-items:center;gap:.4rem"><span style="width:12px;height:12px;background:var(--teal);border-radius:50%;display:inline-block"></span> Sterk punt</span>
+      <span style="display:flex;align-items:center;gap:.4rem"><span style="width:12px;height:12px;background:var(--accent);border-radius:50%;display:inline-block"></span> Groeiend</span>
+      <span style="display:flex;align-items:center;gap:.4rem"><span style="width:12px;height:12px;background:#e74c3c;border-radius:50%;display:inline-block"></span> Nog te ontwikkelen</span>
+    </div>
+ 
+    <div class="skill-grid">
+      <!-- Communiceren: 9 -->
+      <div class="skill-card strong">
+        <div class="skill-name">1. Communiceren</div>
+        <div class="skill-score">
+          <span>9/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-desc">Ideeën duidelijk overbrengen, mondeling en schriftelijk. Begin: 8 → Nu: 9. Ik ben veel zelfverzekerder geworden in gesprekken en presentaties. Tijdens het event communiceerde ik goed met het team en de opdrachtgever.</div>
+        <span class="skill-tag">Sterk punt</span>
+      </div>
+ 
+      <!-- Nieuwsgierigheid: 8 -->
+      <div class="skill-card strong">
+        <div class="skill-name">2. Nieuwsgierigheid</div>
+        <div class="skill-score">
+          <span>8/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-desc">Openstaan voor nieuwe kennis en ervaringen. Begin: 8 → Nu: 8. Ik ben van nature nieuwsgierig, zeker naar commerce en ondernemen. Ik stel extra vragen bij interviews en probeer altijd meer te leren dan gevraagd wordt.</div>
+        <span class="skill-tag">Sterk punt</span>
+      </div>
+ 
+      <!-- Samenwerken: 7 -->
+      <div class="skill-card strong">
+        <div class="skill-name">3. Samenwerken</div>
+        <div class="skill-score">
+          <span>7/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-desc">Actieve bijdrage leveren aan een gemeenschappelijk doel. Begin: 7 → Nu: 7. Ik werk graag in een team en help anderen als dat nodig is. Tijdens het event zag ik hoe belangrijk goede samenwerking is bij een live situatie.</div>
+        <span class="skill-tag">Sterk punt</span>
+      </div>
+ 
+      <!-- Leiderschap: 8 -->
+      <div class="skill-card strong">
+        <div class="skill-name">4. Leiderschap</div>
+        <div class="skill-score">
+          <span>8/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-desc">Sturing geven aan een team om een doel te bereiken. Begin: 7 → Nu: 8. Ik vind het niet altijd makkelijk de leidersrol op mij te nemen, maar ik heb ontdekt dat ik het wel kan en soms ook vanzelf doe.</div>
+        <span class="skill-tag">Sterk punt</span>
+      </div>
+ 
+      <!-- Initiatief: 8 -->
+      <div class="skill-card strong">
+        <div class="skill-name">5. Initiatief</div>
+        <div class="skill-score">
+          <span>8/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-desc">Uit jezelf met voorstellen komen. Begin: 7 → Nu: 8. Ik nam in blok 1 al veel initiatief in de koffiesalesgame. In latere blokken deed ik dit ook bij salestrainingen en het event. Ik wil dit volgend jaar nog meer doen.</div>
+        <span class="skill-tag">Sterk punt</span>
+      </div>
+ 
+      <!-- Verantwoordelijkheidsbesef: 8 -->
+      <div class="skill-card strong">
+        <div class="skill-name">6. Verantwoordelijkheidsbesef</div>
+        <div class="skill-score">
+          <span>8/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-desc">Je aansprakelijk voelen voor de kwaliteit van je werk. Begin: 7 → Nu: 8. Ik ben altijd op tijd met mijn werk en wil dat anderen op mij kunnen rekenen. Ik lever liever goed werk in dan snel en slordig.</div>
+        <span class="skill-tag">Sterk punt</span>
+      </div>
+ 
+      <!-- Doorzettingsvermogen: 8 -->
+      <div class="skill-card medium">
+        <div class="skill-name">7. Doorzettingsvermogen</div>
+        <div class="skill-score">
+          <span>8/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-desc">Motivatie en vastberadenheid om een doel te bereiken. Begin: 7 → Nu: 8. Ik zet door, ook als het moeilijk wordt. In blok 3 was er veel druk maar ik heb alles afgemaakt. Uitdaging: ik hak soms af als iets me niet interesseert.</div>
+        <span class="skill-tag">Groeiend</span>
+      </div>
+ 
+      <!-- Aanpassingsvermogen: 7 -->
+      <div class="skill-card medium">
+        <div class="skill-name">8. Aanpassingsvermogen</div>
+        <div class="skill-score">
+          <span>7/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-desc">Efficiënt werken onder wisselende omstandigheden. Begin: 7 → Nu: 7. Ik pas me makkelijk aan aan mensen en situaties, maar blijf wel achter mijn eigen standpunt staan als ik ergens in geloof.</div>
+        <span class="skill-tag">Groeiend</span>
+      </div>
+ 
+      <!-- Zelfsturing: 7 -->
+      <div class="skill-card medium">
+        <div class="skill-name">9. Zelfsturing</div>
+        <div class="skill-score">
+          <span>7/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-desc">Regie nemen over je eigen ontwikkeling. Begin: 6 → Nu: 7. Ik heb hard gewerkt aan mijn zelfsturing door wekelijkse planningen te maken. Ik was soms een luie leerling maar ik raak steeds meer gewend aan het hbo-ritme.</div>
+        <span class="skill-tag">Groeiend</span>
+      </div>
+ 
+      <!-- Kritisch denken: 7 -->
+      <div class="skill-card grow">
+        <div class="skill-name">10. Kritisch denken</div>
+        <div class="skill-score">
+          <span>7/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-desc">Weloverwogen conclusies formuleren bij commerciële vraagstukken. Begin: 6 → Nu: 7. Dit vind ik nog lastig. Ik twijfel snel bij tegenargumenten en durf niet altijd een scherpe conclusie te trekken. Dit wil ik verbeteren.</div>
+        <span class="skill-tag">Te ontwikkelen</span>
+      </div>
+ 
+      <!-- Creativiteit: 7 -->
+      <div class="skill-card grow">
+        <div class="skill-name">11. Creativiteit</div>
+        <div class="skill-score">
+          <span>7/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-desc">Originele ideeën ontwikkelen met toegevoegde waarde. Begin: 5 → Nu: 7. Ik vond mezelf niet creatief, maar dit jaar leerde ik dat creativiteit ook zit in problemen oplossen en op creatieve momenten beslissingen nemen. Grote groei!</div>
+        <span class="skill-tag">Te ontwikkelen</span>
+      </div>
+ 
+      <!-- Commercieel bewustzijn: 7 -->
+      <div class="skill-card grow">
+        <div class="skill-name">12. Commercieel bewustzijn</div>
+        <div class="skill-score">
+          <span>7/10</span>
+          <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-desc">Commerciële kansen zien met oog voor financiën en maatschappij. Begin: 6 → Nu: 7. Ik heb veel geleerd over klantwaarde, doelgroepen en omzetstrategieën. Toch wil ik hier nog dieper in duiken in niveau 2.</div>
+        <span class="skill-tag">Te ontwikkelen</span>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ SPINNENWEB ══════════════ -->
+<div id="spinnenweb" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Groei zichtbaar gemaakt</div>
+      <h2>Spinnenweb reflectie</h2>
+      <p>Drie momenten: begin van het jaar, halverwege en het einde. De scores laten mijn groei zien op alle 12 CE skills.</p>
+    </div>
+ 
+    <div class="spider-wrap">
+      <svg class="spider" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <style>
+            .spider-label { font-family: 'Segoe UI', sans-serif; font-size: 10px; fill: #2d3748; }
+            .spider-num { font-family: 'Segoe UI', sans-serif; font-size: 8px; fill: #718096; }
+          </style>
+        </defs>
+        <!-- Grid circles -->
+        <g opacity="0.25">
+          <circle cx="210" cy="210" r="18" fill="none" stroke="#2c5282" stroke-width="1"/>
+          <circle cx="210" cy="210" r="36" fill="none" stroke="#2c5282" stroke-width="1"/>
+          <circle cx="210" cy="210" r="54" fill="none" stroke="#2c5282" stroke-width="1"/>
+          <circle cx="210" cy="210" r="72" fill="none" stroke="#2c5282" stroke-width="1"/>
+          <circle cx="210" cy="210" r="90" fill="none" stroke="#2c5282" stroke-width="1"/>
+        </g>
+        <!-- Axis lines (12 skills) -->
+        <g stroke="#c3d0e8" stroke-width="1" opacity="0.5">
+          <!-- 0° top -->    <line x1="210" y1="210" x2="210" y2="120"/>
+          <!-- 30° -->       <line x1="210" y1="210" x2="255" y2="127.1"/>
+          <!-- 60° -->       <line x1="210" y1="210" x2="287.9" y2="165"/>
+          <!-- 90° right --> <line x1="210" y1="210" x2="300" y2="210"/>
+          <!-- 120° -->      <line x1="210" y1="210" x2="287.9" y2="255"/>
+          <!-- 150° -->      <line x1="210" y1="210" x2="255" y2="292.9"/>
+          <!-- 180° bot -->  <line x1="210" y1="210" x2="210" y2="300"/>
+          <!-- 210° -->      <line x1="210" y1="210" x2="165" y2="292.9"/>
+          <!-- 240° -->      <line x1="210" y1="210" x2="132.1" y2="255"/>
+          <!-- 270° left --> <line x1="210" y1="210" x2="120" y2="210"/>
+          <!-- 300° -->      <line x1="210" y1="210" x2="132.1" y2="165"/>
+          <!-- 330° -->      <line x1="210" y1="210" x2="165" y2="127.1"/>
+        </g>
+ 
+        <!-- Score labels (2,4,6,8,10) -->
+        <text class="spider-num" x="213" y="192" opacity=".6">2</text>
+        <text class="spider-num" x="213" y="175" opacity=".6">4</text>
+        <text class="spider-num" x="213" y="158" opacity=".6">6</text>
+        <text class="spider-num" x="213" y="141" opacity=".6">8</text>
+        <text class="spider-num" x="213" y="124" opacity=".6">10</text>
+ 
+        <!-- Helper: center=210,210, scale=9px per point (max10=90px) -->
+        <!-- Skills in order (0-meting / sem1 / sem2):
+          0 Kritisch denken:      6 / 6.5 / 7
+          1 Creativiteit:         5 / 6   / 7
+          2 Nieuwsgierigheid:     8 / 8   / 8
+          3 Communiceren:         8 / 9   / 9
+          4 Samenwerken:          7 / 7   / 7
+          5 Leiderschap:          7 / 8   / 8
+          6 Initiatief:           7 / 8   / 8
+          7 Commercieel:          6 / 6.5 / 7
+          8 Doorzetting:          7 / 7.5 / 8
+          9 Aanpassing:           7 / 7   / 7
+         10 Zelfsturing:          6 / 6.5 / 7
+         11 Verantwoordelijkheid: 7 / 7   / 8
+        -->
+ 
+        <!-- 0-meting polygon (blue, semi-transparent) -->
+        <!-- angle for skill i = (i * 30 - 90) degrees -->
+        <!-- r = score * 9 -->
+        <!-- i=0: angle=-90° r=54  => x=210+54*cos(-90)=210, y=210+54*sin(-90)=156 -->
+        <!-- i=1: angle=-60° r=45  => x=210+45*cos(-60)=232.5, y=210+45*sin(-60)=171.0 -->
+        <!-- i=2: angle=-30° r=72  => x=210+72*cos(-30)=272.4, y=210+72*sin(-30)=174 -->
+        <!-- i=3: angle=0°   r=72  => x=282, y=210 -->
+        <!-- i=4: angle=30°  r=63  => x=264.5, y=241.5 -->
+        <!-- i=5: angle=60°  r=63  => x=241.5, y=264.5 -->
+        <!-- i=6: angle=90°  r=63  => x=210, y=273 -->
+        <!-- i=7: angle=120° r=54  => x=182.7, y=256.7 -->
+        <!-- i=8: angle=150° r=63  => x=154.5, y=241.5 -->
+        <!-- i=9: angle=180° r=63  => x=147, y=210 -->
+        <!-- i=10:angle=210° r=54  => x=162.7, y=183 -->
+        <!-- i=11:angle=240° r=63  => x=178.5, y=155.5 -->
+        <polygon
+          points="210,156 232.5,171 272.4,174 282,210 264.5,241.5 241.5,264.5 210,273 182.7,256.7 154.5,241.5 147,210 162.7,183 178.5,155.5"
+          fill="rgba(44,82,130,0.15)" stroke="#2c5282" stroke-width="1.5" stroke-dasharray="4,3"/>
+ 
+        <!-- semester 1 polygon (teal) -->
+        <!-- i=0: r=58.5  => x=210, y=151.5 -->
+        <!-- i=1: r=54    => x=237, y=163.3 -->
+        <!-- i=2: r=72    => x=272.4, y=174 -->
+        <!-- i=3: r=81    => x=291, y=210 -->
+        <!-- i=4: r=63    => x=264.5, y=241.5 -->
+        <!-- i=5: r=72    => x=246, y=272.4 -->
+        <!-- i=6: r=72    => x=210, y=282 -->
+        <!-- i=7: r=58.5  => x=179.4, y=260.6 -->
+        <!-- i=8: r=67.5  => x=151.5, y=243.8 -->
+        <!-- i=9: r=63    => x=147, y=210 -->
+        <!-- i=10:r=58.5  => x=159.4, y=180.8 -->
+        <!-- i=11:r=63    => x=178.5, y=155.5 -->
+        <polygon
+          points="210,151.5 237,163.3 272.4,174 291,210 264.5,241.5 246,272.4 210,282 179.4,260.6 151.5,243.8 147,210 159.4,180.8 178.5,155.5"
+          fill="rgba(43,138,124,0.18)" stroke="#2b8a7c" stroke-width="1.8"/>
+ 
+        <!-- semester 2 polygon (accent) -->
+        <!-- i=0: r=63    => x=210, y=147 -->
+        <!-- i=1: r=63    => x=244.5, y=157.5 -->
+        <!-- i=2: r=72    => x=272.4, y=174 -->
+        <!-- i=3: r=81    => x=291, y=210 -->
+        <!-- i=4: r=63    => x=264.5, y=241.5 -->
+        <!-- i=5: r=72    => x=246, y=272.4 -->
+        <!-- i=6: r=72    => x=210, y=282 -->
+        <!-- i=7: r=63    => x=178.5, y=264.5 -->
+        <!-- i=8: r=72    => x=147.6, y=246 -->
+        <!-- i=9: r=63    => x=147, y=210 -->
+        <!-- i=10:r=63    => x=155.5, y=178.5 -->
+        <!-- i=11:r=72    => x=174, y=147.6 -->
+        <polygon
+          points="210,147 244.5,157.5 272.4,174 291,210 264.5,241.5 246,272.4 210,282 178.5,264.5 147.6,246 147,210 155.5,178.5 174,147.6"
+          fill="rgba(232,168,56,0.22)" stroke="#e8a838" stroke-width="2"/>
+ 
+        <!-- Axis labels -->
+        <text class="spider-label" text-anchor="middle" x="210" y="113">Kritisch denken</text>
+        <text class="spider-label" text-anchor="start" x="250" y="122">Creativiteit</text>
+        <text class="spider-label" text-anchor="start" x="283" y="160">Nieuwsgierigheid</text>
+        <text class="spider-label" text-anchor="start" x="305" y="213">Communiceren</text>
+        <text class="spider-label" text-anchor="start" x="270" y="258">Samenwerken</text>
+        <text class="spider-label" text-anchor="middle" x="255" y="302">Leiderschap</text>
+        <text class="spider-label" text-anchor="middle" x="210" y="316">Initiatief</text>
+        <text class="spider-label" text-anchor="end" x="166" y="302">Commercieel</text>
+        <text class="spider-label" text-anchor="end" x="143" y="258">Doorzetting</text>
+        <text class="spider-label" text-anchor="end" x="108" y="213">Aanpassing</text>
+        <text class="spider-label" text-anchor="end" x="130" y="160">Zelfsturing</text>
+        <text class="spider-label" text-anchor="end" x="160" y="122">Verantwoord.</text>
+ 
+        <!-- Legend -->
+        <rect x="20" y="20" width="140" height="68" rx="6" fill="white" stroke="#dde3ee" stroke-width="1"/>
+        <line x1="30" y1="35" x2="55" y2="35" stroke="#2c5282" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text class="spider-num" x="60" y="38" font-size="9">Begin jaar (0-meting)</text>
+        <line x1="30" y1="52" x2="55" y2="52" stroke="#2b8a7c" stroke-width="1.8"/>
+        <text class="spider-num" x="60" y="55" font-size="9">Semester 1</text>
+        <line x1="30" y1="69" x2="55" y2="69" stroke="#e8a838" stroke-width="2"/>
+        <text class="spider-num" x="60" y="72" font-size="9">Semester 2 (nu)</text>
+      </svg>
+    </div>
+ 
+    <div class="section-header" style="margin-top:2rem">
+      <h2 style="font-size:1.4rem">Scores in detail</h2>
+    </div>
+ 
+    <div style="overflow-x:auto">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>CE Skill</th>
+            <th>Begin jaar</th>
+            <th>Semester 1</th>
+            <th>Semester 2</th>
+            <th>Groei</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Kritisch denken</td><td>6</td><td>6.5</td><td>7</td><td>+1 ↑</td></tr>
+          <tr><td>Creativiteit</td><td>5</td><td>6</td><td>7</td><td><strong>+2 ↑↑</strong></td></tr>
+          <tr><td>Nieuwsgierigheid</td><td>8</td><td>8</td><td>8</td><td>= stabiel</td></tr>
+          <tr><td>Communiceren</td><td>8</td><td>9</td><td>9</td><td>+1 ↑</td></tr>
+          <tr><td>Samenwerken</td><td>7</td><td>7</td><td>7</td><td>= stabiel</td></tr>
+          <tr><td>Leiderschap</td><td>7</td><td>8</td><td>8</td><td>+1 ↑</td></tr>
+          <tr><td>Initiatief</td><td>7</td><td>8</td><td>8</td><td>+1 ↑</td></tr>
+          <tr><td>Commercieel bewustzijn</td><td>6</td><td>6.5</td><td>7</td><td>+1 ↑</td></tr>
+          <tr><td>Doorzettingsvermogen</td><td>7</td><td>7.5</td><td>8</td><td>+1 ↑</td></tr>
+          <tr><td>Aanpassingsvermogen</td><td>7</td><td>7</td><td>7</td><td>= stabiel</td></tr>
+          <tr><td>Zelfsturing</td><td>6</td><td>6.5</td><td>7</td><td>+1 ↑</td></tr>
+          <tr><td>Verantwoordelijkheidsbesef</td><td>7</td><td>7</td><td>8</td><td>+1 ↑</td></tr>
+        </tbody>
+      </table>
+    </div>
+ 
+    <div class="highlight" style="margin-top:1.5rem">
+      <strong>Grootste groei:</strong> Creativiteit (+2 punten) — aan het begin vond ik mezelf helemaal niet creatief. Door dit jaar ontdekte ik dat creativiteit ook zit in het snel oplossingen bedenken op moeilijke momenten.<br><br>
+      <strong>Stabiele skills:</strong> Nieuwsgierigheid, Samenwerken en Aanpassingsvermogen waren al sterk aan het begin en zijn dat gebleven.<br><br>
+      <strong>Nog te groeien:</strong> Kritisch denken en Commercieel bewustzijn — hier wil ik in niveau 2 bewust aan werken.
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ CHALLENGES ══════════════ -->
+<div id="challenges" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Praktijk opdrachten</div>
+      <h2>Challenges dit jaar</h2>
+      <p>Elk blok had zijn eigen challenge. Hier beschrijf ik wat ik heb gedaan, wat mij het meest aansprak en wat ik nog wil leren.</p>
+    </div>
+ 
+    <div class="blok-tabs">
+      <button class="blok-tab active" data-blok="1" onclick="showBlok('challenges', 1)">Blok 1 · Business Dev</button>
+      <button class="blok-tab" data-blok="2" onclick="showBlok('challenges', 2)">Blok 2 · Koers Bepalen</button>
+      <button class="blok-tab" data-blok="3" onclick="showBlok('challenges', 3)">Blok 3 · Realiseren</button>
+      <button class="blok-tab" data-blok="4" onclick="showBlok('challenges', 4)">Blok 4 · Waarde Creëren</button>
+    </div>
+ 
+    <div class="blok-content active" id="challenges-blok1">
+      <div class="blok-label b1">Business Development</div>
+      <div class="card">
+        <h3>Koffiesalesgame + Businessmodel Canvas + Pitch</h3>
+        <p>We startten het jaar met de koffiesalesgame: een simulatie waarbij we echt moesten nadenken als ondernemer. We maakten een businessmodel canvas voor een eigen bedrijfsidee en presenteerden dit in een pitch voor de klas.</p>
+        <div class="pill-grid" style="margin-top:.8rem">
+          <span class="pill fav">🏆 Koffiesalesgame</span>
+          <span class="pill">Businessmodel canvas</span>
+          <span class="pill">Pitch presentatie</span>
+          <span class="pill">Slidedeck</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Wat vond ik het leukst?</h3>
+        <p>De koffiesalesgame vond ik geweldig — het voelde echt alsof we een bedrijf runden. We moesten snel beslissingen nemen over prijs, marketing en klanten. Ik nam hier veel initiatief en leerde hoe belangrijk het is om de klant centraal te stellen.</p>
+      </div>
+    </div>
+ 
+    <div class="blok-content" id="challenges-blok2">
+      <div class="blok-label b2">Koers Bepalen</div>
+      <div class="card">
+        <h3>Marktonderzoek + Theoretische Verdieping + Triple Layered Canvas</h3>
+        <p>In dit blok leerden we hoe je een strategie bepaalt. We deden macro-analyse (DESTEP), bestudeerden het Triple Layered Canvas en schreven een theoretische verdieping. We ontvingen ook peer feedback en leerden APA bronvermelding.</p>
+        <div class="pill-grid" style="margin-top:.8rem">
+          <span class="pill fav">🏆 Theoretische verdieping</span>
+          <span class="pill">DESTEP analyse</span>
+          <span class="pill">Triple Layered Canvas</span>
+          <span class="pill">Peer feedback</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Wat vond ik het leukst?</h3>
+        <p>De theoretische verdieping vond ik interessant omdat ik leerde hoe je vakinhoudelijk schrijft en bronnen correct gebruikt. De peer feedback was ook waardevol — ik ontving goede tips over APA en documentopmaak die ik meteen kon toepassen.</p>
+      </div>
+    </div>
+ 
+    <div class="blok-content" id="challenges-blok3">
+      <div class="blok-label b3">Realiseren</div>
+      <div class="card">
+        <h3>Event organiseren + Promotieactiviteit + Aftermovie</h3>
+        <p>Het meest praktische blok van het jaar. We organiseerden een echt event voor een opdrachtgever, van de pitch en het draaiboek tot de uitvoering en de aftermovie. We maakten ook communicatie-uitingen zoals posters en een Engelse uitnodiging.</p>
+        <div class="pill-grid" style="margin-top:.8rem">
+          <span class="pill fav">🏆 Event uitvoering</span>
+          <span class="pill">Draaiboek</span>
+          <span class="pill">Poster ontwerp</span>
+          <span class="pill fav">🎬 Aftermovie</span>
+          <span class="pill">Engelse uitnodiging</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Wat vond ik het leukst?</h3>
+        <p>De uitvoering van het event was het hoogtepunt van mijn jaar. Alles wat we hadden geleerd, konden we hier echt toepassen. Het was spannend maar ook super leuk. De gasten waren tevreden en de sfeer was goed — dat gaf een enorm voldaan gevoel.</p>
+      </div>
+    </div>
+ 
+    <div class="blok-content" id="challenges-blok4">
+      <div class="blok-label b4">Waarde Creëren</div>
+      <div class="card">
+        <h3>Sales + Adviesbrief + Boardroom GOFUN</h3>
+        <p>In blok 4 werkten we voor de echte opdrachtgever GOFUN (Corendon jongerenreizen). We deden onderzoek, maakten een onderbouwingsdocument, schreven een adviesbrief en presenteerden onze aanbevelingen in een boardroom gesprek.</p>
+        <div class="pill-grid" style="margin-top:.8rem">
+          <span class="pill fav">🏆 Boardroom presentatie</span>
+          <span class="pill">Adviesbrief GOFUN</span>
+          <span class="pill">Salestraining</span>
+          <span class="pill">DESTEP onderzoek</span>
+          <span class="pill">Tekstplan</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Wat vond ik het leukst?</h3>
+        <p>Het boardroom gesprek met de echte managers van GOFUN was spannend en leerzaam. Het was de eerste keer dat ik een echt advies gaf aan een bedrijf. Ik adviseerde over duurzaamheid (bomen planten via Trees for All), AI-inzet en transparantie. Dit voelde als echt werk!</p>
+      </div>
+    </div>
+ 
+    <hr class="section-divider">
+ 
+    <div class="card">
+      <h3>🔍 Waar lag mijn interesse het meest?</h3>
+      <p style="margin-top:.5rem">Mijn interesse lag het meest bij de praktische opdrachten: de koffiesalesgame, het event en het boardroom gesprek. Ik leer het beste als ik iets echt moet doen, niet alleen theorie lezen. Sales en commercieel advies geven vond ik ook erg interessant.</p>
+    </div>
+ 
+    <div class="card mt">
+      <h3>📚 Wat wil ik nog leren in niveau 2?</h3>
+      <ul class="check" style="margin-top:.5rem">
+        <li>Dieper ingaan op commerciële strategie en marktonderzoek</li>
+        <li>Betere salesgesprekken voeren — omgaan met bezwaren</li>
+        <li>Meer financieel inzicht: kosten, winst, haalbaarheidsanalyse</li>
+        <li>Professionelere documenten schrijven met correcte APA en opmaak</li>
+        <li>Nog zelfverzekerder presenteren voor een publiek</li>
+      </ul>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ LEERDOELEN ══════════════ -->
+<div id="leerdoelen" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Vooruitkijken</div>
+      <h2>Leerdoelen Niveau 2</h2>
+      <p>Mijn SMARTi leerdoelen voor het komende jaar — specifiek, meetbaar en haalbaar.</p>
+    </div>
+ 
+    <div class="smart-card">
+      <div class="smart-head">
+        <h3>🎯 Initiatiefrijk</h3>
+        <span class="badge">Initiatief</span>
+      </div>
+      <div class="smart-body">
+        <p><strong>Doel:</strong> Ik stuur mijn groepje minimaal 2 keer per bijeenkomst actief aan door taken te verdelen en iedereen te herinneren aan de opdracht.</p>
+        <p><strong>Wanneer:</strong> Elke week, vanaf de eerste les van niveau 2.</p>
+        <p><strong>Resultaat:</strong> We ronden opdrachten op tijd af en halen de deadline samen.</p>
+        <p><strong>Waarom dit doel?</strong> In blok 4 nam ik soms wat minder initiatief omdat het groepje het zelf goed oppakte. In niveau 2 wil ik dit structureel beter doen.</p>
+      </div>
+    </div>
+ 
+    <div class="smart-card">
+      <div class="smart-head">
+        <h3>💼 Commercieel bewust</h3>
+        <span class="badge">Commercieel</span>
+      </div>
+      <div class="smart-body">
+        <p><strong>Doel:</strong> Ik kies samen met mijn groepje voor 1 duidelijke doelgroep en werk dit elke opdracht minimaal 1 keer uit in de marketingstrategie.</p>
+        <p><strong>Wanneer:</strong> Wekelijks in het overleg bespreken en verwerken in de opdracht.</p>
+        <p><strong>Resultaat:</strong> Gericht groeien en meten of we de doelgroep beter bereiken.</p>
+        <p><strong>Waarom dit doel?</strong> Dit jaar leerde ik hoe belangrijk focus op een doelgroep is. In niveau 2 wil ik dit altijd duidelijk verwerken in mijn werk.</p>
+      </div>
+    </div>
+ 
+    <div class="smart-card">
+      <div class="smart-head">
+        <h3>✅ Verantwoordelijkheid</h3>
+        <span class="badge">Verantwoordelijkheid</span>
+      </div>
+      <div class="smart-body">
+        <p><strong>Doel:</strong> Ik begin uiterlijk binnen 24 uur na het krijgen van een opdracht aan mijn deel en lever minimaal 1 dag voor de groepsdeadline in.</p>
+        <p><strong>Wanneer:</strong> Bij elke opdracht in niveau 2.</p>
+        <p><strong>Resultaat:</strong> Laten zien dat ik betrouwbaar ben en achterstand voorkomen.</p>
+        <p><strong>Waarom dit doel?</strong> Ik stel soms uit. Als ik vroeger begin, heb ik minder stress en lever ik beter werk.</p>
+      </div>
+    </div>
+ 
+    <div class="smart-card">
+      <div class="smart-head">
+        <h3>💬 Communicatief</h3>
+        <span class="badge">Communicatie</span>
+      </div>
+      <div class="smart-body">
+        <p><strong>Doel:</strong> Ik vraag in elke bijeenkomst minimaal 2 keer actief naar ideeën van mijn groepsleden en bespreek minimaal 1 voorstel om te verbeteren.</p>
+        <p><strong>Wanneer:</strong> Elke groepsbijeenkomst in niveau 2.</p>
+        <p><strong>Resultaat:</strong> Iedereen ziet zijn bijdrage terug in het eindresultaat.</p>
+        <p><strong>Waarom dit doel?</strong> Goede communicatie maakt een team sterker. Ik wil iedereen bewust betrekken bij de beslissingen.</p>
+      </div>
+    </div>
+ 
+    <div class="smart-card">
+      <div class="smart-head">
+        <h3>📅 Zelfsturend</h3>
+        <span class="badge">Zelfsturing</span>
+      </div>
+      <div class="smart-body">
+        <p><strong>Doel:</strong> Ik maak elke zondag een planning met taken en tijden voor de hele week en vink minimaal 80% van deze taken af.</p>
+        <p><strong>Wanneer:</strong> Elke zondag, de hele periode van niveau 2.</p>
+        <p><strong>Resultaat:</strong> Ik kan zien of ik bijblijf en mijn discipline verbetert zichtbaar.</p>
+        <p><strong>Waarom dit doel?</strong> In niveau 1 hielp plannen mij al enorm. In niveau 2 wil ik dit nog consequenter doen, ook als het druk wordt.</p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ REFLECTIE ══════════════ -->
+<div id="reflectie" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Terugblikken</div>
+      <h2>Persoonlijke reflectie</h2>
+      <p>Wat heb ik geleerd over mezelf? Waar ben ik trots op? En wat neem ik mee naar niveau 2?</p>
+    </div>
+ 
+    <div class="card">
+      <h3>💡 Wat heb ik over mezelf geleerd dit jaar?</h3>
+      <p style="margin-top:.5rem">Ik heb geleerd dat ik meer kan dan ik dacht. Aan het begin van het jaar was ik onzeker over presenteren, Engels spreken en commercieel denken. Nu doe ik dat allemaal met meer vertrouwen. Ik heb ook geleerd dat ik goed werk onder druk als ik goed plan. Mijn Belbin rol als <em>Bedrijfsman</em> past echt bij mij: ik breng structuur en houd het team op koers. Maar ik wil ook mijn creatieve kant (de <em>Plant</em>) vaker inzetten.</p>
+    </div>
+ 
+    <div class="two-col mt">
+      <div class="card">
+        <h3>🏆 Waar ben ik trots op?</h3>
+        <ul class="check" style="margin-top:.5rem">
+          <li>Het live event succesvol georganiseerd</li>
+          <li>Een echte adviesbrief geschreven voor GOFUN</li>
+          <li>Mijn planningsdiscipline verbeterd</li>
+          <li>Zelfverzekerder geworden in presentaties</li>
+          <li>Alles ingeleverd, ook onder druk</li>
+          <li>Groei van 5 → 7 op creativiteit</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⚠️ Wat vind ik nog moeilijk?</h3>
+        <ul class="check" style="margin-top:.5rem">
+          <li>Kritisch denken en scherpe conclusies trekken</li>
+          <li>Taken niet uitstellen als ze me minder interesseren</li>
+          <li>Salesgesprekken goed afsluiten</li>
+          <li>Professionele documentopmaak (APA, voorblad)</li>
+          <li>Energie verdelen over een lang intensief blok</li>
+        </ul>
+      </div>
+    </div>
+ 
+    <div class="quote">
+      "Ik heb geleerd dat fouten maken en aanpassen een normaal onderdeel is van het proces. Door niet op te geven laat ik zien dat ik kan doorzetten, ook als het even tegenzit."
+    </div>
+ 
+    <div class="card mt">
+      <h3>🎒 Wat neem ik mee naar niveau 2?</h3>
+      <ul class="check" style="margin-top:.5rem">
+        <li>Elke week een vaste planning maken (zondag)</li>
+        <li>Altijd eerder beginnen — niet op het laatste moment</li>
+        <li>Meer initiatief nemen in groepswerk</li>
+        <li>Feedback serieus nemen en direct verwerken</li>
+        <li>Mijn commercieel bewustzijn verder ontwikkelen</li>
+        <li>Kritischer nadenken bij opdrachten en meer eigen mening geven</li>
+      </ul>
+    </div>
+ 
+    <div class="card mt">
+      <h3>📋 Als ik niet alles heb afgerond — wat heb ik daaruit geleerd?</h3>
+      <p style="margin-top:.5rem">Er zijn momenten geweest dat ik een les miste (zoals het roeien bij sport) of later begon met een opdracht. Ik heb geleerd dat aanwezig zijn en op tijd starten <em>essentieel</em> zijn voor mijn eigen ontwikkeling. Elke les en opdracht telt. Als ik iets mis, mis ik ook leermoment en dat kan ik niet terugkrijgen. Dit maakt mij meer bewust van mijn verantwoordelijkheid naar mezelf én naar mijn team.</p>
+    </div>
+ 
+    <div class="highlight" style="margin-top:1.5rem">
+      <strong>Mijn belangrijkste inzicht van dit jaar:</strong> Commercieel economie gaat niet alleen over cijfers en strategieën — het gaat over mensen. Over luisteren naar klanten, samenwerken met je team en jezelf steeds een beetje beter maken. Dat is wat ik meeneem naar niveau 2.
+    </div>
+ 
+    <div class="card mt" style="background:var(--navy);color:white;border-color:var(--navy)">
+      <h3 style="color:white">🚀 Mijn missie voor niveau 2</h3>
+      <p style="margin-top:.4rem;color:rgba(255,255,255,.85)">Kritischer denken, meer initiatief nemen, én élke week een planning maken. Met deze drie dingen weet ik zeker dat ik volgend jaar nog verder kom.</p>
+    </div>
+  </div>
+</div>
+ 
+<footer>
+  <strong>Thijn Hubert</strong> · Klas CE1C1 · Commerciële Economie Niveau 1<br>
+  Hogeschool van Amsterdam · 2025/2026
+</footer>
+ 
+<script>
+function show(id) {
+  // hide all sections
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  // show target
+  document.getElementById(id).classList.add('active');
+  // update nav
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  // close mobile menu
+  document.getElementById('nav-menu').classList.remove('open');
+  window.scrollTo({top:0, behavior:'smooth'});
+  return false;
+}
+ 
+function showBlok(section, num) {
+  // find parent section element
+  const parent = document.getElementById(section);
+  // deactivate all blok-contents in this section
+  parent.querySelectorAll('.blok-content').forEach(el => el.classList.remove('active'));
+  parent.querySelectorAll('.blok-tab').forEach(el => el.classList.remove('active'));
+  // activate the right one
+  const content = document.getElementById(section + '-blok' + num);
+  if (content) content.classList.add('active');
+  // activate tab
+  parent.querySelectorAll('.blok-tab[data-blok="' + num + '"]').forEach(el => el.classList.add('active'));
+}
+ 
+function toggleMenu() {
+  document.getElementById('nav-menu').classList.toggle('open');
+}
+</script>
+</body>
+</html>
